@@ -1,3 +1,5 @@
+[Português](README.md) | [English](README.en.md)
+
 <img src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:2563EB,50:4F46E5,100:7C3AED&text=TalentoFlow&fontSize=72&fontColor=ffffff&fontAlignY=38&desc=Recrutamento%20inteligente%20com%20automa%C3%A7%C3%A3o%20e%20IA%2C%20de%20ponta%20a%20ponta&descSize=20&descAlignY=60" width="100%" alt="TalentoFlow, recrutamento inteligente com automação e IA, de ponta a ponta" />
 
 <p align="center">
