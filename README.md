@@ -1,6 +1,11 @@
-# ✦ TalentoFlow
+<img src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:2563EB,50:4F46E5,100:7C3AED&text=TalentoFlow&fontSize=72&fontColor=ffffff&fontAlignY=38&desc=Recrutamento%20inteligente%20com%20automa%C3%A7%C3%A3o%20e%20IA%2C%20de%20ponta%20a%20ponta&descSize=20&descAlignY=60" width="100%" alt="TalentoFlow, recrutamento inteligente com automação e IA, de ponta a ponta" />
 
-## Recrutamento inteligente com automação e IA, de ponta a ponta
+<p align="center">
+  <img src="https://img.shields.io/badge/Automa%C3%A7%C3%A3o-com%20IA-7C3AED?style=for-the-badge" alt="Automação com IA" />
+  <img src="https://img.shields.io/badge/Fluxo-n8n-2563EB?style=for-the-badge" alt="Fluxo em n8n" />
+  <img src="https://img.shields.io/badge/Parecer-JSON%20validado-4F46E5?style=for-the-badge" alt="Parecer em JSON validado" />
+  <img src="https://img.shields.io/badge/Demonstra%C3%A7%C3%A3o-dados%20fict%C3%ADcios-0EA5E9?style=for-the-badge" alt="Demonstração com dados fictícios" />
+</p>
 
 **Por Nathália Carvalho, desenvolvedora fullstack, automação e IA.**
 
@@ -8,23 +13,28 @@
 
 > Todos os dados da demonstração são fictícios. Nenhuma pessoa, empresa ou vaga real aparece no sistema.
 
+![Tela do TalentoFlow com vagas, entrega de currículo, parecer e dashboard](print.png)
+
+*Tela da demonstração do TalentoFlow, com dados fictícios: vagas abertas, entrega de currículo, parecer da triagem e dashboard de quem recruta.*
+
 ---
 
 ## Sumário
 
 1. [O problema que ele resolve](#1-o-problema-que-ele-resolve)
 2. [O que o sistema faz](#2-o-que-o-sistema-faz)
-3. [A jornada de quem se candidata](#3-a-jornada-de-quem-se-candidata)
-4. [A jornada de quem recruta](#4-a-jornada-de-quem-recruta)
-5. [O fluxo de automação passo a passo](#5-o-fluxo-de-automação-passo-a-passo)
-6. [O parecer estruturado](#6-o-parecer-estruturado)
-7. [Deduplicação: uma pessoa, um perfil](#7-deduplicação-uma-pessoa-um-perfil)
-8. [Fit cultural para o RH](#8-fit-cultural-para-o-rh)
-9. [Banco de talentos e reaproveitamento](#9-banco-de-talentos-e-reaproveitamento)
-10. [Arquitetura](#10-arquitetura)
-11. [Decisões técnicas e aprendizados](#11-decisões-técnicas-e-aprendizados)
-12. [Como testar em dois minutos](#12-como-testar-em-dois-minutos)
-13. [Sobre a autora](#13-sobre-a-autora)
+3. [Resultados e impacto](#3-resultados-e-impacto)
+4. [A jornada de quem se candidata](#4-a-jornada-de-quem-se-candidata)
+5. [A jornada de quem recruta](#5-a-jornada-de-quem-recruta)
+6. [O fluxo de automação passo a passo](#6-o-fluxo-de-automação-passo-a-passo)
+7. [O parecer estruturado](#7-o-parecer-estruturado)
+8. [Deduplicação: uma pessoa, um perfil](#8-deduplicação-uma-pessoa-um-perfil)
+9. [Fit cultural para o RH](#9-fit-cultural-para-o-rh)
+10. [Banco de talentos e reaproveitamento](#10-banco-de-talentos-e-reaproveitamento)
+11. [Arquitetura](#11-arquitetura)
+12. [Decisões técnicas e aprendizados](#12-decisões-técnicas-e-aprendizados)
+13. [Como testar em dois minutos](#13-como-testar-em-dois-minutos)
+14. [Sobre a autora](#14-sobre-a-autora)
 
 ---
 
@@ -47,7 +57,22 @@ O TalentoFlow nasceu para acabar com isso. A ideia central é simples e muda tud
 - 🌱 **Banco de talentos vivo**, com busca e reaproveitamento quando abre vaga nova
 - 🧾 **Auditoria de cada execução** do fluxo, etapa por etapa
 
-## 3. A jornada de quem se candidata
+## 3. Resultados e impacto
+
+O ganho do TalentoFlow não está em automatizar por automatizar. Está em tirar da frente de quem recruta o trabalho repetitivo e devolver tempo para a parte que só gente faz bem: conversar, avaliar contexto e decidir.
+
+- 🧠 **Triagem que lê o currículo e devolve parecer estruturado.** Em vez de uma pilha de currículos para abrir um por um, cada candidatura chega com score de compatibilidade, pontos fortes, lacunas e veredito, sempre no mesmo formato. Comparar pessoas deixa de depender de memória e de planilha.
+- 🤝 **Fit cultural para o RH decidir com contexto.** Técnica e cultura aparecem separadas, critério por critério, com a leitura de cada score. A entrevista já nasce sabendo o que validar, e nenhuma decisão é tomada por um número sozinho.
+- 🌱 **Banco de talentos reaproveitado, não esquecido.** Pessoa boa sem vaga certa no momento fica guardada com motivo, área desejada e histórico. Quando a vaga nova abre, o fluxo busca no banco antes de começar do zero e convida quem combina de volta, sem novo cadastro.
+- 🛡️ **Deduplicação que mantém um perfil por pessoa.** E-mail, telefone e similaridade de nome evitam cadastros repetidos. Quem se candidata de novo soma uma interação ao histórico, e quem recruta enxerga a trajetória inteira em um lugar só.
+- 📬 **Parecer pronto para usar.** O relatório chega por e-mail e alimenta o ranking e o funil do dashboard. Nada de copiar e colar entre caixa de entrada, planilha e sistema.
+- 🧾 **Cada execução auditável.** Se alguma etapa falhar, o registro mostra onde parou. Automação confiável é automação que pode ser conferida.
+
+A IA tria, organiza e explica. A decisão final continua humana, que é onde ela deve estar.
+
+---
+
+## 4. A jornada de quem se candidata
 
 1. A pessoa vê as vagas abertas, com área, modelo de trabalho e competências pedidas.
 2. Escolhe a vaga e entrega o currículo em um envio só: nome, e-mail, disponibilidade, competências e resumo com portfólio.
@@ -55,7 +80,7 @@ O TalentoFlow nasceu para acabar com isso. A ideia central é simples e muda tud
 4. Se ela já tinha perfil, o sistema reconhece e soma a nova interação ao histórico, sem pedir cadastro de novo.
 5. Se a pessoa é boa e a vaga atual não é a combinação certa, ela não recebe um não seco e some. O perfil entra no **banco de talentos** e volta a ser considerado na próxima abertura.
 
-## 4. A jornada de quem recruta
+## 5. A jornada de quem recruta
 
 1. Abre a vaga pelo formulário de abertura. O fluxo normaliza os dados e publica.
 2. Recebe o parecer de cada candidatura por e-mail, já estruturado.
@@ -66,9 +91,13 @@ O TalentoFlow nasceu para acabar com isso. A ideia central é simples e muda tud
 7. Ao abrir vaga nova, recebe as sugestões do banco já ordenadas por técnica e fit, e convida a pessoa de volta com um clique.
 8. Decide. A IA tria e organiza, a decisão final continua humana.
 
-## 5. O fluxo de automação passo a passo
+## 6. O fluxo de automação passo a passo
 
 O coração do TalentoFlow é um fluxo orquestrado em **n8n**, onde cada nó tem uma responsabilidade só:
+
+![Diagrama do fluxo do TalentoFlow: vaga aberta e currículo entram na triagem com IA, que gera o parecer estruturado e o fit cultural, e a pessoa boa sem vaga fica no banco de talentos para reaproveitamento](fluxo.png)
+
+*Diagrama do fluxo do TalentoFlow, desenhado para explicar o caminho da candidatura. Não é um print de tela: a vaga e o currículo se encontram na triagem com IA, que devolve o parecer estruturado e o fit cultural, e quem combina com a empresa fica no banco de talentos até a vaga certa abrir.*
 
 | Etapa | Nó | O que acontece |
 |---|---|---|
@@ -87,7 +116,7 @@ O coração do TalentoFlow é um fluxo orquestrado em **n8n**, onde cada nó tem
 
 Entre uma etapa e outra existem validações e tratamento de erro. Se a IA responder fora do formato, o fluxo não grava lixo no banco: ele valida, tenta de novo e registra o ocorrido na auditoria.
 
-## 6. O parecer estruturado
+## 7. O parecer estruturado
 
 Em vez de um texto solto difícil de comparar, cada triagem gera um parecer no mesmo formato sempre:
 
@@ -124,7 +153,7 @@ Em vez de um texto solto difícil de comparar, cada triagem gera um parecer no m
 
 Com o parecer estruturado, o dashboard consegue ordenar, filtrar e comparar candidaturas sem esforço manual. É a diferença entre automação que só move dados e automação que entrega decisão.
 
-## 7. Deduplicação: uma pessoa, um perfil
+## 8. Deduplicação: uma pessoa, um perfil
 
 A deduplicação trabalha em camadas, da mais certa para a mais provável:
 
@@ -134,7 +163,7 @@ A deduplicação trabalha em camadas, da mais certa para a mais provável:
 
 Quando a pessoa já existe, a nova candidatura não cria cadastro novo. Ela entra no perfil-mestre, o contador de interações sobe e quem recruta enxerga a trajetória inteira: vagas anteriores, scores anteriores e evolução das competências.
 
-## 8. Fit cultural para o RH
+## 9. Fit cultural para o RH
 
 Competência técnica diz se a pessoa sabe fazer. Fit cultural ajuda o RH a enxergar se ela combina com o jeito daquele time trabalhar. No TalentoFlow, o parecer traz os dois, separados, para ninguém confundir uma coisa com a outra.
 
@@ -153,7 +182,7 @@ Cada critério recebe um score e uma leitura curta, como "combina com o jeito do
 
 Importante: fit cultural aqui é apoio para a decisão humana, nunca uma sentença automática. Quem recruta vê o porquê de cada score e decide com contexto.
 
-## 9. Banco de talentos e reaproveitamento
+## 10. Banco de talentos e reaproveitamento
 
 Recrutamento bom não joga fora gente boa. Quando uma pessoa combina com a empresa, mas a vaga certa ainda não existe ou já foi preenchida, o perfil entra no **banco de talentos** em vez de se perder numa caixa de entrada.
 
@@ -167,7 +196,7 @@ O fluxo do banco funciona assim:
 
 Na demonstração, três pessoas fictícias já estão no banco esperando a vaga certa. Abra uma vaga nova de automação no fim da página e veja o fluxo encontrar quem já estava guardado.
 
-## 10. Arquitetura
+## 11. Arquitetura
 
 ```text
 Site (formulários de vaga e candidatura)
@@ -199,7 +228,7 @@ Validação do parecer em JSON
 - **Banco de dados:** relacional, com perfis únicos, candidaturas, scores e trilha de auditoria
 - **Segurança:** credenciais fora do código, dados pessoais só no banco, demonstração pública apenas com dados fictícios
 
-## 11. Decisões técnicas e aprendizados
+## 12. Decisões técnicas e aprendizados
 
 - **Saída da IA sempre validada.** Modelo de linguagem às vezes responde fora do formato. O fluxo trata isso como parte do desenho, não como surpresa.
 - **Perfil único desde o começo.** Corrigir duplicidade depois custa muito mais caro do que deduplicar na entrada.
@@ -209,7 +238,7 @@ Validação do parecer em JSON
 - **Banco de talentos desde o desenho.** Pessoa boa sem vaga é ativo da empresa, não descarte. O reaproveitamento entra no fluxo, não como favor manual.
 - **Decisão final humana.** A automação tira o trabalho repetitivo da frente e deixa a decisão com quem recruta.
 
-## 12. Como testar em dois minutos
+## 13. Como testar em dois minutos
 
 1. Abra https://nathycarvalhodev.github.io/talentoflow/
 2. Clique em **Preencher com exemplo** na entrega de currículo e envie. Repare que o perfil já existia e foi reaproveitado, sem duplicar.
@@ -219,10 +248,12 @@ Validação do parecer em JSON
 6. Abra uma vaga nova pelo formulário do fim da página, por exemplo Analista de Automação com n8n e JavaScript, e veja o fluxo sugerir quem já estava no banco.
 7. Convide uma pessoa do banco para a vaga e repare: ela volta ao funil sem novo cadastro, com o histórico preservado.
 
-## 13. Sobre a autora
+## 14. Sobre a autora
 
 Sou **Nathália Carvalho**, desenvolvedora fullstack com foco em automação e IA. Construo sistemas completos, do banco de dados à tela, e fluxos de automação que rodam em produção. Já liderei equipe júnior de automação e IA e entreguei sistemas de gestão, educação e operação usados no dia a dia de empresas.
 
 - 🌐 Portfólio: https://nathycarvalhodev.github.io/
 - 💻 GitHub: https://github.com/nathycarvalhodev
 - 💼 LinkedIn: https://www.linkedin.com/in/nathalia-carvalho-de-albuquerque/
+
+<img src="https://capsule-render.vercel.app/api?type=waving&height=120&color=0:7C3AED,50:4F46E5,100:2563EB&section=footer" width="100%" alt="" />
