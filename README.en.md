@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/Demo-fictional%20data-0EA5E9?style=for-the-badge" alt="Demo with fictional data" />
 </p>
 
-**By Nathália Carvalho, fullstack developer, automation and AI.**
+**By Nathália Carvalho, software engineer and fullstack developer, automation and AI.**
 
 👉 **Open and test the live system:** https://nathycarvalhodev.github.io/talentoflow/
 
@@ -122,7 +122,7 @@ Between one step and the next there are validations and error handling. If the A
 
 ![TalentoFlow n8n flow canvas with 18 nodes in 5 blocks: entry, single profile, intelligence, delivery and record, and talent pool](canvas-n8n-en.svg)
 
-*n8n flow canvas drawn for this showcase, faithful to the 18 workflow nodes: 2 webhooks, JavaScript code nodes, database queries, an IF decision, 2 AI agents with JSON validation, email, webhook response, audit and the talent pool circuit. On the system page, every canvas node is clickable and shows input, output and error handling.*
+*n8n flow canvas drawn for this page, faithful to the 18 workflow nodes: 2 webhooks, JavaScript code nodes, database queries, an IF decision, 2 AI agents with JSON validation, email, webhook response, audit and the talent pool circuit. On the system page, every canvas node is clickable and shows input, output and error handling.*
 
 | No. | Node | n8n type | Input | Output |
 |---|---|---|---|---|

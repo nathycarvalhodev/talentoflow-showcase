@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/Demonstra%C3%A7%C3%A3o-dados%20fict%C3%ADcios-0EA5E9?style=for-the-badge" alt="Demonstração com dados fictícios" />
 </p>
 
-**Por Nathália Carvalho, desenvolvedora fullstack, automação e IA.**
+**Por Nathália Carvalho, engenheira de software e desenvolvedora fullstack, automação e IA.**
 
 👉 **Acesse e teste o sistema no ar:** https://nathycarvalhodev.github.io/talentoflow/
 
@@ -122,7 +122,7 @@ Entre uma etapa e outra existem validações e tratamento de erro. Se a IA respo
 
 ![Canvas do fluxo n8n do TalentoFlow com 18 nós em 5 blocos: entrada, perfil único, inteligência, entrega e registro e banco de talentos](canvas-n8n.svg)
 
-*Canvas do fluxo n8n desenhado para esta vitrine, fiel aos 18 nós do workflow: 2 webhooks, nós de código em JavaScript, consultas ao banco, decisão IF, 2 agentes de IA com validação de JSON, e-mail, resposta ao webhook, auditoria e o circuito do banco de talentos. Na página do sistema, cada nó do canvas é clicável e mostra entrada, saída e tratamento de erro.*
+*Canvas do fluxo n8n desenhado para esta página, fiel aos 18 nós do workflow: 2 webhooks, nós de código em JavaScript, consultas ao banco, decisão IF, 2 agentes de IA com validação de JSON, e-mail, resposta ao webhook, auditoria e o circuito do banco de talentos. Na página do sistema, cada nó do canvas é clicável e mostra entrada, saída e tratamento de erro.*
 
 | Nº | Nó | Tipo no n8n | Entrada | Saída |
 |---|---|---|---|---|
@@ -299,7 +299,7 @@ Validação do parecer em JSON
 
 ## 14. Sobre a autora
 
-Sou **Nathália Carvalho**, desenvolvedora fullstack com foco em automação e IA. Construo sistemas completos, do banco de dados à tela, e fluxos de automação que rodam em produção. Já liderei equipe júnior de automação e IA e entreguei sistemas de gestão, educação e operação usados no dia a dia de empresas.
+Sou **Nathália Carvalho**, engenheira de software e desenvolvedora fullstack com foco em automação e IA. Construo sistemas completos, do banco de dados à tela, e fluxos de automação que rodam em produção. Já liderei equipe júnior de automação e IA e entreguei sistemas de gestão, educação e operação usados no dia a dia de empresas.
 
 - 🌐 Portfólio: https://nathycarvalhodev.github.io/
 - 💻 GitHub: https://github.com/nathycarvalhodev
