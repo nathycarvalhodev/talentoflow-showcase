@@ -118,6 +118,53 @@ The heart of TalentoFlow is a workflow orchestrated in **n8n**, where each node 
 
 Between one step and the next there are validations and error handling. If the AI answers outside the format, the workflow does not save garbage to the database: it validates, tries again and records what happened in the audit.
 
+### The full canvas, node by node
+
+![TalentoFlow n8n flow canvas with 18 nodes in 5 blocks: entry, single profile, intelligence, delivery and record, and talent pool](canvas-n8n-en.svg)
+
+*n8n flow canvas drawn for this showcase, faithful to the 18 workflow nodes: 2 webhooks, JavaScript code nodes, database queries, an IF decision, 2 AI agents with JSON validation, email, webhook response, audit and the talent pool circuit. On the system page, every canvas node is clickable and shows input, output and error handling.*
+
+| No. | Node | n8n type | Input | Output |
+|---|---|---|---|---|
+| 1 | 🔗 **Application Webhook** | Webhook | Name, email, job, skills, culture answers and résumé summary. | Raw application payload, handed to the next node. |
+| 2 | 🧹 **Normalize Application** | Code · JavaScript | Raw webhook payload. | Clean, standardized application in the format the rest of the flow expects. |
+| 3 | 🔎 **Find Existing Profile** | Postgres · SQL | Normalized email, phone and name. | Found profile with full history, or a new person signal. |
+| 4 | 🔀 **Profile Already Exists?** | IF | Profile lookup result. | Yes route to update, no route to create. |
+| 5a | ♻️ **Update Single Profile** | Postgres · SQL | Existing profile plus new application data. | Updated single profile, ready for screening. |
+| 5b | ✨ **Create New Profile** | Postgres · SQL | Normalized application from a new person. | Profile created with a unique id. |
+| 6 | 💼 **Fetch Job** | Postgres · SQL | Chosen job id. | Job requirements that feed the AI agents. |
+| 7 | 🧠 **AI Screening Agent** | AI Agent · LLM | Person profile, résumé summary and job requirements. | Structured technical assessment, ready for validation. |
+| 8 | 🤝 **Cultural Fit Agent** | AI Agent · LLM | Person culture answers and job culture profile. | Cultural fit score with a short reading per criterion, so HR decides with context. |
+| 9 | ✅ **Validate Report JSON** | Code · JavaScript | Technical assessment and cultural fit from the agents. | Validated structured report, always in the same format. |
+| 10 | 🗄️ **Store Application and Report** | Postgres · SQL | Validated report and person profile. | Complete record feeding ranking, funnel and dashboard. |
+| 11 | 🧾 **Write Audit Log** | Postgres · SQL | Events from every execution step. | Queryable audit trail for the whole application. |
+| 12 | 📬 **Send Report by Email** | E-mail | Stored structured report. | Report email to HR, with a dashboard link. |
+| 13 | ↩️ **Respond to Webhook** | Respond to Webhook | Final screening result. | Immediate response on the candidate screen. |
+| 14 | 🌱 **Decide Talent Pool** | Code · JavaScript | Technical score, cultural fit and job context. | Decision to store or continue in the process, with reason. |
+| 15 | 📣 **New Job Webhook** | Webhook | Published new job data. | New job event that triggers reuse. |
+| 16 | 🔎 **Search the Talent Pool** | Code · JavaScript | New job requirements and stored profiles. | Ranked list of matching people, with scores. |
+| 17 | 💌 **Invite Returning Talent** | Code · JavaScript | List of people matching the new job. | Invite sent and profile moved to report ready. |
+
+#### How each block works
+
+**1. Entry.** The webhook receives the application the instant it is sent and the JavaScript code node normalizes everything before any decision: standardized email, phone, skills and text. Dirty data never reaches the rest of the flow.
+
+**2. Single profile.** The flow looks the person up in the database before creating any record, in layers: exact email, normalized phone and name similarity. The IF node splits the paths between updating the single profile or creating a new one, and the job fetch node loads the real requirements the agents will use.
+
+**3. Intelligence.** Two AI agents with different questions. The screening agent compares résumé and job and builds score, strengths and gaps. The cultural fit agent scores collaboration, autonomy, continuous learning, clear communication, results focus and adaptability, criterion by criterion. The validation node checks both JSON outputs before storing: a broken format goes back for a new attempt and is logged, never stored as garbage.
+
+**4. Delivery and record.** The validated report is stored linked to the single profile, the audit log records time, step and result of every execution, the readable report email reaches the recruiter and the webhook response confirms everything on the candidate screen.
+
+**5. Talent pool.** The decision rule in code stores people with good cultural fit and skills outside the current job, with reason and desired area. When a new job opens, the second webhook wakes the pool search, ranks matches by technical plus cultural fit and invites the person back reusing the profile, with no new signup and no asking for the résumé again.
+
+#### Error handling, never silent
+
+- A missing required field is rejected at entry, with a clear response to the page.
+- A database query failure stops the flow and logs it. It never creates a duplicate in a hurry.
+- Off format AI output is never stored: validation, new attempt and audit entry.
+- A failed email is retried, and the dashboard remains the official source.
+- An empty pool returns a logged empty list, with no error for the job owner.
+
 ## 7. The structured assessment
 
 Instead of loose text that is hard to compare, each screening generates an assessment in the same format every time:

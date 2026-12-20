@@ -118,6 +118,53 @@ O coração do TalentoFlow é um fluxo orquestrado em **n8n**, onde cada nó tem
 
 Entre uma etapa e outra existem validações e tratamento de erro. Se a IA responder fora do formato, o fluxo não grava lixo no banco: ele valida, tenta de novo e registra o ocorrido na auditoria.
 
+### O canvas completo, nó por nó
+
+![Canvas do fluxo n8n do TalentoFlow com 18 nós em 5 blocos: entrada, perfil único, inteligência, entrega e registro e banco de talentos](canvas-n8n.svg)
+
+*Canvas do fluxo n8n desenhado para esta vitrine, fiel aos 18 nós do workflow: 2 webhooks, nós de código em JavaScript, consultas ao banco, decisão IF, 2 agentes de IA com validação de JSON, e-mail, resposta ao webhook, auditoria e o circuito do banco de talentos. Na página do sistema, cada nó do canvas é clicável e mostra entrada, saída e tratamento de erro.*
+
+| Nº | Nó | Tipo no n8n | Entrada | Saída |
+|---|---|---|---|---|
+| 1 | 🔗 **Webhook Candidatura** | Webhook | Nome, e-mail, vaga, competências, respostas de cultura e resumo do currículo. | Payload bruto da candidatura, entregue ao próximo nó. |
+| 2 | 🧹 **Normalizar Candidatura** | Code · JavaScript | Payload bruto do webhook. | Candidatura limpa e padronizada, no formato que o resto do fluxo espera. |
+| 3 | 🔎 **Buscar Perfil Existente** | Postgres · SQL | E-mail, telefone e nome normalizados. | Perfil encontrado, com histórico completo, ou sinal de pessoa nova. |
+| 4 | 🔀 **Perfil Já Existe?** | IF | Resultado da busca de perfil. | Rota sim para atualizar, rota não para criar. |
+| 5a | ♻️ **Atualizar Perfil Único** | Postgres · SQL | Perfil existente mais dados novos da candidatura. | Perfil único atualizado, pronto para a triagem. |
+| 5b | ✨ **Criar Perfil Novo** | Postgres · SQL | Candidatura normalizada de pessoa nova. | Perfil criado com identificador único. |
+| 6 | 💼 **Buscar Vaga** | Postgres · SQL | Identificador da vaga escolhida. | Requisitos da vaga que alimentam os agentes de IA. |
+| 7 | 🧠 **Agente de IA Triagem** | AI Agent · LLM | Perfil da pessoa, resumo do currículo e requisitos da vaga. | Avaliação técnica estruturada, pronta para validação. |
+| 8 | 🤝 **Agente Fit Cultural** | AI Agent · LLM | Respostas de cultura da pessoa e perfil cultural da vaga. | Score de fit cultural com leitura curta por critério, para o RH decidir com contexto. |
+| 9 | ✅ **Validar Parecer JSON** | Code · JavaScript | Avaliação técnica e fit cultural dos agentes. | Parecer estruturado validado, no mesmo formato sempre. |
+| 10 | 🗄️ **Gravar Candidatura e Parecer** | Postgres · SQL | Parecer validado e perfil da pessoa. | Registro completo que alimenta ranking, funil e dashboard. |
+| 11 | 🧾 **Registrar Auditoria** | Postgres · SQL | Eventos de cada etapa da execução. | Trilha de auditoria consultável da candidatura inteira. |
+| 12 | 📬 **Enviar Parecer por E-mail** | E-mail | Parecer estruturado gravado. | E-mail de relatório para o RH, com link para o dashboard. |
+| 13 | ↩️ **Responder Webhook** | Respond to Webhook | Resultado final da triagem. | Resposta imediata na tela de quem se candidatou. |
+| 14 | 🌱 **Decidir Banco de Talentos** | Code · JavaScript | Score técnico, fit cultural e contexto da vaga. | Decisão de guardar ou seguir no processo, com motivo. |
+| 15 | 📣 **Webhook Vaga Aberta** | Webhook | Dados da vaga nova publicada. | Evento de vaga aberta que dispara o reaproveitamento. |
+| 16 | 🔎 **Buscar no Banco de Talentos** | Code · JavaScript | Requisitos da vaga nova e perfis guardados. | Lista ordenada de pessoas combinando, com scores. |
+| 17 | 💌 **Convidar Reaproveitados** | Code · JavaScript | Lista de pessoas combinando com a vaga nova. | Convite enviado e perfil movido para parecer pronto. |
+
+#### Como cada bloco trabalha
+
+**1. Entrada.** O webhook recebe a candidatura no instante do envio e o nó de código em JavaScript normaliza tudo antes de qualquer decisão: e-mail, telefone, competências e textos padronizados. Dado sujo não entra no resto do fluxo.
+
+**2. Perfil único.** O fluxo procura a pessoa no banco antes de criar cadastro, em camadas: e-mail exato, telefone normalizado e similaridade de nome. O nó IF separa os caminhos de atualizar o perfil único ou criar um novo, e o nó de busca de vaga carrega os requisitos reais que os agentes vão usar.
+
+**3. Inteligência.** Dois agentes de IA com perguntas diferentes. O agente de triagem compara currículo e vaga e monta score, pontos fortes e lacunas. O agente de fit cultural avalia colaboração, autonomia, aprendizado contínuo, comunicação clara, foco em resultado e adaptabilidade, critério por critério. O nó de validação confere o JSON dos dois antes de gravar: formato quebrado volta para nova tentativa e fica registrado, nunca vira lixo no banco.
+
+**4. Entrega e registro.** O parecer validado é gravado ligado ao perfil único, a auditoria registra horário, etapa e resultado de cada execução, o e-mail com o relatório legível chega para quem recruta e a resposta ao webhook confirma tudo na tela de quem se candidatou.
+
+**5. Banco de talentos.** A regra de decisão em código guarda quem tem fit cultural bom e técnica fora da vaga atual, com motivo e área desejada. Quando uma vaga nova abre, o segundo webhook acorda a busca no banco, ordena quem combina pela soma de técnica e fit e convida a pessoa de volta reaproveitando o perfil, sem novo cadastro e sem pedir o currículo de novo.
+
+#### Tratamento de erro, sem silêncio
+
+- Campo obrigatório faltando é recusado na entrada, com resposta clara para a tela.
+- Falha de consulta ao banco para o fluxo e registra. Nunca cria duplicado por pressa.
+- IA fora do formato não é gravada: validação, nova tentativa e registro na auditoria.
+- E-mail que não sai entra em nova tentativa, e o dashboard continua sendo a fonte oficial.
+- Banco vazio retorna lista vazia registrada, sem erro para quem abriu a vaga.
+
 ## 7. O parecer estruturado
 
 Em vez de um texto solto difícil de comparar, cada triagem gera um parecer no mesmo formato sempre:
